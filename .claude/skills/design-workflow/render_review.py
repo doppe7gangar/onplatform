@@ -96,7 +96,7 @@ def html_target(root):
 
 
 def file_url(path, state=None):
-    url = "file://" + quote(os.path.abspath(path))
+    url = Path(os.path.abspath(path)).as_uri()
     if state:
         url += "?state=" + quote(state)
     return url
@@ -272,7 +272,10 @@ def check_review(path):
         print(f"FAIL no visual review: {path}")
         return 1
     text = open(path, encoding="utf-8").read()
-    pending = text.count("[PENDING")
+    # Markers only: the sheet's own instruction names the marker in
+    # backticks ("before replacing any `[PENDING]` judgment"), and counted
+    # with the rest it left one pending item no review could clear.
+    pending = re.sub(r"`[^`\n]*`", "", text).count("[PENDING")
     # Accept the word however it was emphasised. The sheet's own
     # instruction reads "Change this to `COMPLETE`", which in the raw
     # markdown is backticked -- so someone following it literally wrote

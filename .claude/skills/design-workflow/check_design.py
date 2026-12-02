@@ -25,6 +25,7 @@ import glob
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,6 +47,18 @@ M3_ICON_NAMES = (set(l.strip() for l in open(_NAMES, encoding="utf-8") if l.stri
                  if os.path.exists(_NAMES) else None)
 
 PASS, FAIL, WARN = [], [], []
+
+
+
+def file_url(path, query=""):
+    """A file:// URL a browser accepts on every system.
+
+    Gluing "file://" to an absolute path only works where paths start with "/":
+    on Windows it gives file://C:\\Users\\..., which Chromium refuses.
+    as_uri() gives file:///C:/Users/... there and quotes spaces and
+    non-ASCII names everywhere."""
+    url = Path(os.path.abspath(path)).as_uri()
+    return url + ("?" + query if query else "")
 
 
 def ok(msg):
@@ -1224,7 +1237,7 @@ def check_browser(path, brand):
         return
 
     name = os.path.basename(path)
-    url = "file://" + os.path.abspath(path)
+    url = file_url(path)
     errors, failed = [], []
     covered_any = ran_states = False
     # macOS's floor is 20x20pt and its push buttons are 24pt tall

@@ -16,6 +16,7 @@ scripts/eval/out/tailwind-deps (ignored by git).
 """
 
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -123,7 +124,7 @@ def main():
                 b = pw.chromium.launch()
                 for scheme in ("light", "dark"):
                     pg = b.new_page(color_scheme=scheme)
-                    pg.goto("file://" + html)
+                    pg.goto(pathlib.Path(html).resolve().as_uri())
                     bad = pg.evaluate("""() => [...document.querySelectorAll('[data-var]')].flatMap(el => {
                         const probe = document.createElement('div');
                         probe.style.color = 'var(' + el.dataset.var + ')';

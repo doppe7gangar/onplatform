@@ -30,6 +30,7 @@ Exit status 1 means something broke.
 """
 
 import argparse
+import json
 import os
 import sys
 
@@ -185,6 +186,27 @@ MEASURE_JS = r"""([bars, fixedSel]) => {
 }"""
 
 
+# What a sheet's screenshot is cropped to: the panel itself.
+PANELS = (".ios-sheet, .ios-actionsheet, .ios-alert, .ipad-sheet, .ipad-popover, .mac-sheet, .mac-popover, "
+          ".mac-alert, .m3-sheet, .m3-dialog")
+
+
+def panel(pg, ident):
+    """The panel of the sheet that's showing, or None to shoot the frame.
+
+    Looked for inside that sheet only, and only if it's visible: with
+    several sheets on the page, the first .ios-sheet in it is usually
+    another one's, hidden, and a screenshot of a hidden element waits
+    for it to show until Playwright gives up."""
+    host = pg.query_selector("[data-sheet-id=%s]" % json.dumps(ident))
+    if not host:
+        return None
+    for el in [host] + host.query_selector_all(PANELS):
+        if el.evaluate("(e, sel) => e.matches(sel)", PANELS) and el.is_visible():
+            return el
+    return None
+
+
 def platform(path, html):
     if check_design.is_mac(path, html):
         return "mac", (1280, 800), None
@@ -205,7 +227,7 @@ def run(root, only, scale_override):
     conds = [c for c in ("text", "rtl", "long") if c in only and not (c == "text" and scale is None)]
     out = os.path.join(root, ".visual-review", "stress")
     os.makedirs(out, exist_ok=True)
-    url = "file://" + os.path.abspath(page) + "?state=populated"
+    url = check_design.file_url(page, "state=populated")
     findings = []          # (severity, condition, where, message)
     shots = []
 
@@ -255,7 +277,7 @@ def run(root, only, scale_override):
                 # at large text is mostly below the first screenful.
                 tall = pg.add_style_tag(content=EXPAND_CSS) if kind == "screen" else None
                 pg.wait_for_timeout(60)
-                frame = pg.query_selector(".m3-sheet, .ios-sheet, .ipad-sheet, .mac-sheet") if kind == "sheet" else None
+                frame = panel(pg, ident) if kind == "sheet" else None
                 frame = frame or pg.query_selector(".device, .ipad, .mac-window, .m3-device")
                 (frame or pg).screenshot(path=os.path.join(out, shot), **({} if frame else {"full_page": True}))
                 if tall:

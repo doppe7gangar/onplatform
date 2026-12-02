@@ -171,9 +171,11 @@ def check(root):
     p=os.path.join(root,"IMPLEMENTATION_GRAMMAR_AUDIT.md")
     if not os.path.exists(p): print("FAIL missing IMPLEMENTATION_GRAMMAR_AUDIT.md"); return 1
     t=read(p)
-    if "[PENDING]" in t: print("FAIL implementation grammar audit still contains [PENDING] decisions"); return 1
+    # `[PENDING]` in backticks is the sheet's own instruction naming the
+    # marker ("Replace every `[PENDING]` line..."), not a decision left open.
+    if "[PENDING]" in re.sub(r"`[^`\n]*`", "", t): print("FAIL implementation grammar audit still contains [PENDING] decisions"); return 1
     m=re.search(r"^## Audit status\s*$\s*([^\n]+)",t,re.M|re.I)
-    if not m or m.group(1).strip().upper()!="COMPLETE": print("FAIL Audit status must be COMPLETE"); return 1
+    if not m or m.group(1).strip().strip("`*_").upper()!="COMPLETE": print("FAIL Audit status must be COMPLETE"); return 1
     print("ok implementation grammar audit completed"); return 0
 
 

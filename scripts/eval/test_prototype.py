@@ -9,6 +9,7 @@ reference to a record that doesn't exist.
 """
 
 import os
+import pathlib
 import shutil
 import subprocess
 import sys
@@ -74,7 +75,7 @@ def main():
             # The fixture's photo names point at nothing; only the script's own errors count.
             pg.on("console", lambda m: errors.append(m.text)
                   if m.type == "error" and "Failed to load resource" not in m.text else None)
-            pg.goto("file://" + page)
+            pg.goto(pathlib.Path(page).resolve().as_uri())
             text = lambda sel: pg.locator(sel).inner_text()
             visible = lambda sel: pg.locator(sel).is_visible()
 
