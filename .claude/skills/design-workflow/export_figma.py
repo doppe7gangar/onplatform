@@ -35,6 +35,7 @@ import mimetypes
 import os
 import re
 import sys
+from pathlib import Path
 
 ROOTS = ".device, .ipad, .mac-window, .m3-device"
 OPENERS = "[data-go], [data-push], [data-sheet], [data-screen-set]"
@@ -110,7 +111,7 @@ def inline_images(fragment, base):
 
 def capture(index, scheme):
     from playwright.sync_api import sync_playwright
-    url = "file://" + os.path.abspath(index)
+    url = Path(os.path.abspath(index)).as_uri()
     frames, seen = [], set()
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox"])

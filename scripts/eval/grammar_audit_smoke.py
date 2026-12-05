@@ -64,7 +64,7 @@ def main():
         if "`17px`" not in report:
             raise RuntimeError("audit failed to surface one-off geometry evidence")
         run([sys.executable, AUDIT, root, "--check"], expect=1)
-        report = report.replace("[PENDING]", "Reviewed:").replace("\nPENDING\n", "\nCOMPLETE\n")
+        report = report.replace("- [PENDING]", "- Reviewed:").replace("\nPENDING\n", "\nCOMPLETE\n")
         open(os.path.join(root, "IMPLEMENTATION_GRAMMAR_AUDIT.md"), "w", encoding="utf-8").write(report)
         run([sys.executable, AUDIT, root, "--check"])
     print("implementation grammar audit smoke test passed")

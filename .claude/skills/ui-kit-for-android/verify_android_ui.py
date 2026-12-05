@@ -21,6 +21,7 @@ brand theme has to reach every component through the role names.
 
 import argparse
 import os
+import pathlib
 import re
 import sys
 
@@ -30,7 +31,8 @@ except ImportError:
     sys.exit("needs playwright:\n  pip install playwright && playwright install chromium")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = "file://" + os.path.join(HERE, "android-example.html")
+PAGE_PATH = os.path.join(HERE, "android-example.html")
+PAGE = pathlib.Path(PAGE_PATH).as_uri()
 sys.path.insert(0, HERE)
 import build_m3_theme  # noqa: E402
 from icon import ICONS  # noqa: E402

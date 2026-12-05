@@ -135,7 +135,7 @@ def fonts_of(root, plat):
     for name in ("inter.css", "roboto.css"):
         f = os.path.join(root, "vendor", "fonts", name)
         if os.path.isfile(f):
-            links.append(f'<link rel="stylesheet" href="file://{f}">')
+            links.append(f'<link rel="stylesheet" href="{check_design.file_url(f)}">')
     family = ('"Roboto", system-ui, sans-serif' if plat == "android"
               else '-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif')
     return "\n".join(links), family
@@ -260,7 +260,7 @@ def run(root, sizes, plain, out):
     brand = brand_of(root)
     ink = "#FFFFFF" if contrast((255, 255, 255), hex_to_rgb(brand)) >= 3 else "#111111"
     links, family = fonts_of(root, plat)
-    url = "file://" + os.path.abspath(page) + "?state=populated"
+    url = check_design.file_url(page, "state=populated")
     written = []
     launch = {"args": ["--no-sandbox"]}
     exe = check_design.chrome_path()
@@ -308,7 +308,7 @@ def run(root, sizes, plain, out):
                         f.write(body)
                     try:
                         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-                        pg.goto("file://" + f.name, wait_until="load")
+                        pg.goto(check_design.file_url(f.name), wait_until="load")
                         pg.evaluate("document.fonts.ready.then(() => true)")
                         pg.wait_for_timeout(150)
                         png = pg.screenshot(type="png")

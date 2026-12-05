@@ -433,6 +433,73 @@ def test_visual_review_check(tmp):
     print("ok visual review --check rejects pending work and accepts finished work")
 
 
+def test_visual_review_template(tmp):
+    """The sheet render_review.py writes can be completed.
+
+    The test above writes its own sheet, so it never met the real one,
+    whose instructions name the marker: "before replacing any
+    `[PENDING]` judgment". --check counted that line as a judgment left
+    open, and no review, however finished, could pass.
+    """
+    sys.path.insert(0, DESIGN)
+    import render_review
+
+    root = os.path.join(tmp, "visual-review-template")
+    os.makedirs(root)
+    path = os.path.join(root, "VISUAL_REVIEW.md")
+    sheet = render_review.review_markdown(root, os.path.join(root, "index.html"), [])
+    if render_review.PENDING not in sheet or "`[PENDING]`" not in sheet:
+        raise RuntimeError("the review sheet no longer looks as this test expects")
+    open(path, "w", encoding="utf-8").write(sheet)
+    run([sys.executable, RENDER, root, "--check"], expect=1)
+
+    done = (sheet.replace(render_review.PENDING, "Judged from the screenshots.")
+            .replace("## Review status\n\nPENDING\n", "## Review status\n\nCOMPLETE\n"))
+    open(path, "w", encoding="utf-8").write(done)
+    run([sys.executable, RENDER, root, "--check"])
+
+    # One judgment left: still incomplete.
+    open(path, "w", encoding="utf-8").write(done.replace("Judged from the screenshots.", render_review.PENDING, 1))
+    run([sys.executable, RENDER, root, "--check"], expect=1)
+    print("ok the real visual review sheet can be completed, and not before")
+
+
+def test_file_urls(tmp):
+    """Pages open from a file:// URL a browser accepts on any system.
+
+    Gluing "file://" to a path only works where paths start with "/": on
+    Windows it gives file://C:\\Users\\..., which Chromium refuses, so
+    the screenshots never ran there. Every URL now comes from
+    Path.as_uri(); this keeps the concatenation from coming back.
+    """
+    sys.path.insert(0, DESIGN)
+    import check_design
+    from pathlib import PureWindowsPath
+
+    odd = os.path.join(tmp, "a folder", "café", "index.html")
+    url = check_design.file_url(odd, "state=populated")
+    if not url.startswith("file:///") or " " in url or "é" in url or not url.endswith("?state=populated"):
+        raise RuntimeError(f"file_url gave {url}")
+    if PureWindowsPath(r"C:\Users\me\My designs\index.html").as_uri() != \
+            "file:///C:/Users/me/My%20designs/index.html":
+        raise RuntimeError("as_uri() no longer gives the Windows form this relies on")
+
+    concat = re.compile(r"""["']file://["']\s*\+|f["']file://\{""")
+    bad = []
+    for top in (os.path.join(ROOT, ".claude"), os.path.join(ROOT, "scripts")):
+        for d, _, files in os.walk(top):
+            for name in files:
+                if name.endswith(".py"):
+                    p = os.path.join(d, name)
+                    for i, line in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+                        if concat.search(line):
+                            bad.append(f"{os.path.relpath(p, ROOT)}:{i}")
+    if bad:
+        raise RuntimeError("file:// URL built by joining strings, which breaks on Windows "
+                           "(use check_design.file_url or Path.as_uri()): " + ", ".join(bad))
+    print("ok file:// URLs come from as_uri(), which Windows paths survive")
+
+
 def test_cross_platform_tokens(tmp):
     """--kind cross has to deliver something the flag's name promises.
 
@@ -685,6 +752,8 @@ def main():
         test_grammar_gate(tmp)
         test_declining_a_chart(tmp)
         test_visual_review_check(tmp)
+        test_visual_review_template(tmp)
+        test_file_urls(tmp)
         test_cross_platform_tokens(tmp)
         outputs = test_models(tmp)
         test_mac_chrome(outputs["mac-sidebar"])

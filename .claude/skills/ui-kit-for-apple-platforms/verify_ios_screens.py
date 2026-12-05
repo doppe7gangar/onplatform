@@ -10,10 +10,12 @@ from Apple's layout fails. Light and dark.
 """
 
 import os
+import pathlib
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = "file://" + os.path.join(HERE, "ios-screens.html")
+PAGE_PATH = os.path.join(HERE, "ios-screens.html")
+PAGE = pathlib.Path(PAGE_PATH).as_uri()
 
 BOX = """(sel) => { const e = document.querySelector(sel); if (!e) return null;
   const r = e.getBoundingClientRect(), s = e.closest('.screen').getBoundingClientRect();

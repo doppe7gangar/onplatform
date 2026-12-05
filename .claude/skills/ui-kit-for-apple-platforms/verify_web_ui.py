@@ -22,6 +22,7 @@ Apple's own table requires.
 
 import argparse
 import os
+import pathlib
 import sys
 
 try:
@@ -42,7 +43,8 @@ if os.path.exists(os.path.join(HERE, "example.html")):
 else:
     SKILL = os.path.join(os.path.dirname(HERE), ".claude", "skills",
                          "ui-kit-for-apple-platforms")
-PAGE = "file://" + os.path.join(SKILL, "example.html")
+PAGE_PATH = os.path.join(SKILL, "example.html")
+PAGE = pathlib.Path(PAGE_PATH).as_uri()
 
 # Where Chromium lives varies by machine. Playwright finds its own copy
 # after `playwright install chromium`, which is the normal case; this
@@ -414,8 +416,8 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
 
-    if not os.path.exists(PAGE.replace("file://", "")):
-        sys.exit(f"reference page missing: {PAGE}")
+    if not os.path.exists(PAGE_PATH):
+        sys.exit(f"reference page missing: {PAGE_PATH}")
 
     c = Checks(args.verbose)
     with sync_playwright() as pw:

@@ -29,6 +29,7 @@ broken one don't look the same.
 import argparse
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -110,7 +111,7 @@ def render(page, save):
             tab = ctx.new_page()
             tab.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             tab.on("pageerror", lambda e: errors.append(str(e)))
-            tab.goto("file://" + page)
+            tab.goto(pathlib.Path(page).resolve().as_uri())
             tab.wait_for_timeout(500)
             if save:
                 tab.screenshot(path=os.path.join(save, f"{scheme}.png"), full_page=True)

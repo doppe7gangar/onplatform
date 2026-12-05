@@ -17,6 +17,7 @@ stylesheet, so a recipe that drifts from the kit fails.
 
 import argparse
 import os
+import pathlib
 import re
 import sys
 
@@ -26,7 +27,8 @@ except ImportError:
     sys.exit("needs playwright:\n  pip install playwright && playwright install chromium")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGE = "file://" + os.path.join(HERE, "ipad-example.html")
+PAGE_PATH = os.path.join(HERE, "ipad-example.html")
+PAGE = pathlib.Path(PAGE_PATH).as_uri()
 
 BOX = """(sel) => { const e = document.querySelector(sel); if (!e) return null;
   const r = e.getBoundingClientRect(), s = getComputedStyle(e);
