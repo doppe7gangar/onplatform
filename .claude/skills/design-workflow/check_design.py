@@ -1102,7 +1102,7 @@ def chrome_path():
     build number is a check that stops running the week it changes.
     """
     base = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers")
-    for pat in ("chromium-*/chrome-linux/chrome", "chromium/chrome",
+    for pat in ("chromium-*/chrome-linux64/chrome", "chromium-*/chrome-linux/chrome", "chromium/chrome",
                 "chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium"):
         hits = sorted(glob.glob(os.path.join(base, pat)))
         if hits:

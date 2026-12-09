@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="studio-token" content="{{TOKEN}}">
+<title>onplatform studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Crect x='10' y='6' width='12' height='20' rx='3.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/ui/studio.css">
+
+<div class="app" id="app">
+
+  <!-- ===================================================== toolbar -->
+  <header class="bar">
+    <div class="bar__lead">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="20" height="20"><rect x="5.5" y="1.75" width="9" height="16.5" rx="2.75" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8.25" y="3.6" width="3.5" height="1.2" rx=".6" fill="currentColor"/></svg>
+      </span>
+      <div class="title">
+        <strong id="design-name">onplatform studio</strong>
+        <span id="design-kind" class="kind"></span>
+      </div>
+    </div>
+
+    <div class="bar__center">
+      <div class="status" id="status" data-busy="false">
+        <span class="status__dot"></span>
+        <span class="status__text" id="status-text">Waiting for Claude</span>
+      </div>
+    </div>
+
+    <div class="bar__trail">
+      <div class="seg" role="radiogroup" aria-label="Appearance" id="appearance">
+        <button role="radio" aria-checked="true" data-appearance="light" title="Light">
+          <svg viewBox="0 0 16 16" width="15" height="15"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></g></svg>
+        </button>
+        <button role="radio" aria-checked="false" data-appearance="dark" title="Dark">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M13.6 10.1A6 6 0 0 1 5.9 2.4 6 6 0 1 0 13.6 10.1z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <button class="pill" id="checks-btn" aria-haspopup="dialog" aria-expanded="false">
+        <span class="pill__icon" id="checks-icon"></span>
+        <span id="checks-label">Checks</span>
+      </button>
+      <div class="menu-wrap">
+        <button class="btn btn--primary" id="export-btn" aria-haspopup="menu" aria-expanded="false">
+          Export
+          <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu" id="export-menu" role="menu" hidden>
+          <p class="menu__gate" id="export-gate" hidden></p>
+          <button role="menuitem" data-export="export-figma"><span class="menu__glyph">
+            <svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 1.5h2v4.3H6a2.15 2.15 0 1 1 0-4.3zM8 1.5h2a2.15 2.15 0 1 1 0 4.3H8zM6 5.8h2v4.3H6a2.15 2.15 0 1 1 0-4.3zM10 5.8a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM6 10.1h2v2.15A2.15 2.15 0 1 1 6 10.1z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </span><span><b>Figma</b><small>Editable frames in a Figma file</small></span></button>
+          <button role="menuitem" data-export="export-swiftui"><span class="menu__glyph">
+            <svg viewBox="0 0 16 16" width="16" height="16"><path d="M2.5 3.5 7 8l-4.5 4.5M8.5 12.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span><b>SwiftUI</b><small>An Xcode project for iPhone, iPad and Mac</small></span></button>
+          <button role="menuitem" data-export="export-compose"><span class="menu__glyph">
+            <svg viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 4 1.8 8l3.7 4M10.5 4l3.7 4-3.7 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span><span><b>Jetpack Compose</b><small>Material 3 screens for Android Studio</small></span></button>
+          <hr>
+          <button role="menuitem" data-export="export-store"><span class="menu__glyph">
+            <svg viewBox="0 0 16 16" width="16" height="16"><rect x="4" y="1.5" width="8" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 12h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </span><span><b>Store screenshots</b><small>App Store and Google Play sizes</small></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================== sidebar -->
+  <nav class="side" aria-label="Design">
+    <section>
+      <h2>Screens</h2>
+      <ul class="nav" id="screen-list"></ul>
+    </section>
+    <section id="sheet-section" hidden>
+      <h2>Sheets</h2>
+      <ul class="nav" id="sheet-list"></ul>
+    </section>
+    <section>
+      <h2>State</h2>
+      <ul class="nav nav--states" id="state-list"></ul>
+    </section>
+    <footer class="side__foot">
+      <span class="conn" id="conn" data-on="false"></span>
+      <span id="conn-text">Connecting…</span>
+    </footer>
+  </nav>
+
+  <!-- ===================================================== canvas -->
+  <main class="canvas">
+    <div class="scroller" id="canvas"><div class="board" id="board"></div></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty__art" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <h1>Waiting for the first screen</h1>
+      <p>Describe the app to Claude in the terminal. Screens appear here as they're written.</p>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Canvas">
+      <div class="seg seg--tools" role="radiogroup" aria-label="Mode" id="mode">
+        <button role="radio" aria-checked="true" data-mode="select" title="Select (V)">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M3.2 2.2 12.6 7l-4 1.2-1.9 3.9z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+          Select
+        </button>
+        <button role="radio" aria-checked="false" data-mode="interact" title="Try it (T)">
+          <svg viewBox="0 0 16 16" width="15" height="15"><path d="M6.2 8.6V3.4a1.2 1.2 0 0 1 2.4 0v3.8l3 .6a1.5 1.5 0 0 1 1.2 1.7l-.6 3.6a1.3 1.3 0 0 1-1.3 1.1H7.3a1.6 1.6 0 0 1-1.3-.7L3.6 10a1.1 1.1 0 0 1 1.7-1.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Try it
+        </button>
+      </div>
+      <span class="tools__sep"></span>
+      <button class="iconbtn" id="zoom-out" title="Smaller" aria-label="Smaller">−</button>
+      <span class="zoom" id="zoom-label">Fit</span>
+      <button class="iconbtn" id="zoom-in" title="Larger" aria-label="Larger">+</button>
+    </div>
+  </main>
+
+  <!-- ===================================================== inspector -->
+  <aside class="inspect" aria-label="Inspector">
+    <section class="sel" id="sel">
+      <div class="sel__empty" id="sel-empty">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="4.5" y="4.5" width="23" height="23" rx="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M14 13.5 23 18l-3.8 1.1-1.8 3.7z" fill="currentColor"/></svg>
+        <p><b>Click anything on a screen</b> to point Claude at it, or just ask about the whole design.</p>
+      </div>
+      <div class="sel__card" id="sel-card" hidden>
+        <div class="sel__head">
+          <span class="tag" id="sel-tag"></span>
+          <span class="sel__where" id="sel-where"></span>
+          <button class="iconbtn iconbtn--sm" id="sel-clear" aria-label="Clear selection" title="Clear (Esc)">
+            <svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="sel__text" id="sel-text"></p>
+        <dl class="props" id="sel-props"></dl>
+      </div>
+    </section>
+
+    <form class="ask" id="ask">
+      <textarea id="ask-text" rows="3" placeholder="Ask for a change…" aria-label="Ask for a change"></textarea>
+      <div class="chips" id="chips"></div>
+      <div class="ask__row">
+        <span class="hint" id="ask-hint">⌘↵ to send</span>
+        <button class="btn btn--primary" type="submit" id="ask-send">Send to Claude</button>
+      </div>
+    </form>
+
+    <section class="feed">
+      <h2>Activity</h2>
+      <ol id="feed"></ol>
+    </section>
+  </aside>
+
+  <!-- ===================================================== checks -->
+  <div class="pop" id="checks-pop" role="dialog" aria-label="Quality checks" hidden>
+    <header>
+      <h3>Before it ships</h3>
+      <button class="btn btn--quiet btn--sm" id="checks-run">Run again</button>
+    </header>
+    <div class="critic" id="critic"></div>
+    <ul class="checks" id="checks-list"></ul>
+  </div>
+</div>
+
+<script src="/ui/studio.js"></script>
