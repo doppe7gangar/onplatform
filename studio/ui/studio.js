@@ -464,7 +464,8 @@
   }
 
   function feedItem(it) {
-    var li = el("li", { class: it.who });
+    var li = el("li", { class: "from-" + it.who });
+    if (it.reply_to) { S.requests[it.reply_to] = "done"; }
     var who = it.who === "you" ? "You" : it.who === "claude" ? "Claude" : "Critic";
     li.appendChild(el("div", { class: "who" }, [who, el("time", { text: ago(it.at) })]));
     var b = el("div", { class: "bubble" });
@@ -688,6 +689,7 @@
     S.checks = snapshot.checks;
     S.critic = snapshot.critic;
     S.listening = snapshot.listening;
+    Object.keys(snapshot.requests || {}).forEach(function (k) { S.requests[k] = snapshot.requests[k]; });
     if (S.design && !frames().some(function (f) { return f.id === S.focus; })) S.focus = (frames()[0] || {}).id || null;
     renderDesign();
     buildBoard();

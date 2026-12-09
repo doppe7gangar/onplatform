@@ -261,6 +261,7 @@ class Studio:
                 "checks": self.checks, "critic": self.critic,
                 "listening": self.waiting > 0 or self.channel is not None,
                 "version": self.version,
+                "requests": {r["id"]: r["state"] for r in self.requests},
             }
 
     # -- the folder
@@ -687,7 +688,7 @@ def tool(studio, name, args):
                 opened = " (opened in the browser)" if webbrowser.open(url) else ""
             except Exception:
                 opened = ""
-        studio.set_status("Claude is here", busy=False)
+        studio.set_status("Claude is ready", busy=False)
         n = len(d["screens"])
         what = f"{d['name']}, {n} screen{'s' if n != 1 else ''}" if d["exists"] else "empty folder, waiting for the first screen"
         return f"Studio: {url}{opened} · {what}"

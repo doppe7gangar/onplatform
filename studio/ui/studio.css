@@ -215,7 +215,7 @@ h2 {
 }
 .scroller { position: absolute; inset: 0; overflow: auto; }
 .board {
-  display: flex; align-items: flex-start; gap: 44px;
+  display: flex; align-items: center; gap: 44px;
   padding: 36px 48px 96px; min-width: max-content; min-height: 100%;
 }
 .frame { flex: none; display: flex; flex-direction: column; gap: 14px; }
@@ -362,7 +362,7 @@ h2 {
   padding: 8px 11px; border-radius: 12px; font-size: 13px; line-height: 1.38;
   background: var(--fill); overflow-wrap: anywhere;
 }
-.feed li.you .bubble { background: var(--accent-soft); }
+.feed li.from-you .bubble { background: var(--accent-soft); }
 .feed .on {
   display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px;
   font-size: 11.5px; color: var(--ink-2);
@@ -372,8 +372,9 @@ h2 {
 .feed .state[data-state="working"] { color: var(--accent-ink); }
 .feed .state[data-state="working"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s infinite; }
 .feed .state[data-state="done"] { color: var(--ok); }
-.feed li.critic .bubble { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.feed li.critic ul { margin: 6px 0 0; padding-left: 16px; color: var(--ink-2); }
+.feed li.from-critic .bubble { background: none; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.feed li.from-critic ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 12.5px; }
+.feed .bubble li { display: list-item; margin-top: 3px; }
 .feed .nothing { color: var(--ink-3); font-size: 12.5px; padding: 2px 0; }
 
 /* ------------------------------------------------------------ checks popover */

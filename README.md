@@ -155,6 +155,7 @@ what you ask; the commands are for when you know which step you want.
 
 | Command | What it does |
 |---|---|
+| `/onplatform:studio <what you want>` | The studio: every screen live in your browser, in light and dark and every state. Click any part of a screen, ask for a change, and Claude makes it in this session. Checks and the critic decide when export opens |
 | `/onplatform:design <what you want>` | A brief to a working, checked prototype: settle the screens, scaffold, build, check in a browser, render and review |
 | `/onplatform:check [folder]` | Every mechanical check on a design (taps, states, contrast, use of the kit, licences, the largest text, right to left, long text), fixed until it passes |
 | `/onplatform:review [files]` | A review of SwiftUI, UIKit, AppKit or a design against the HIG: violations, guidance and judgment, each linked to Apple's page |
@@ -164,6 +165,19 @@ what you ask; the commands are for when you know which step you want.
 | `/onplatform:preview [folder]` | A live preview of a design that reloads itself as it changes; `--phone` to open it on a phone on the same network |
 | `/onplatform:store [folder]` | App Store and Google Play screenshots at the stores' sizes, captioned on the brand colour or bare, checked for size and alpha |
 | `/onplatform:ship [folder]` | Ready to publish: it won't call a design ready while it carries SF Pro, SF Symbols or a file without its licence |
+
+**The studio.** `/onplatform:studio` starts a small server on your own
+machine (127.0.0.1 only, nothing goes online) and opens it in your browser.
+Claude keeps working in the terminal; the studio shows each screen as it's
+written. Click an element, type "make this bolder", and the request comes
+back to the same session through the plugin's MCP server, with the element
+and its line in `index.html`. Claude picks requests up between edits; if you
+start Claude Code with channels for the plugin
+(`claude --dangerously-load-development-channels plugin:onplatform@onplatform`
+while channels are in research preview), they arrive straight away. Add
+`--no-browser` to stay in the terminal: Claude then gives the link and the
+renders instead. `python3 studio/server.py --serve ./design` opens the studio
+on a folder without Claude Code.
 
 **A designer to talk to.** Start a whole session as the plugin's designer,
 in an empty folder:
