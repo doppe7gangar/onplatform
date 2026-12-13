@@ -73,6 +73,7 @@ DOM_AUDIT_JS = r"""() => {
 def chrome_path():
     base = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers")
     patterns = [
+        "chromium-*/chrome-linux64/chrome",
         "chromium-*/chrome-linux/chrome",
         "chromium/chrome",
         "chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium",
