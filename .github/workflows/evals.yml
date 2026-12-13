@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Claude Code, the sandbox its shell commands run in, and a browser
+      - name: The CLI, the sandbox its shell commands run in, and a browser
         run: |
           sudo apt-get install -y -q bubblewrap socat
           # Ubuntu 24.04 keeps unprivileged user namespaces from bubblewrap.

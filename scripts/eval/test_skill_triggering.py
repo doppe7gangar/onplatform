@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure whether the HIG skills actually get consulted, and which one.
 
-Skills are pull-based: Claude decides whether to reach for one. For a
+Skills are pull-based: the model decides whether to reach for one. For a
 reference corpus that competes with what the model already believes it
 knows, that decision is the whole ballgame -- perfect content nobody
 consults is worth nothing. This measures the decision.

@@ -28,7 +28,7 @@ Inter. `fonts/sf.css` explains how to use your own copy of SF Pro instead.
 
 ---
 
-## 2. Test the UI-kit skill in Claude Code (the real test)
+## 2. Test the UI-kit skill in the CLI (the real test)
 
 Install it once, for every project:
 
@@ -384,7 +384,7 @@ Action passes clean SwiftUI and a fresh design, fails the seeded app with an
 annotation at each line, and only reports with `fail-on: none`. CI also runs
 the Action itself, as another repository would.
 
-To try the plugin in Claude Code without installing it, start
+To try the plugin in the CLI without installing it, start
 `claude --plugin-dir ~/Documents/GitHub/onplatform` in another folder and run
 `/onplatform:ask how big must a button be on iPhone?`.
 
@@ -411,7 +411,7 @@ claude plugin eval . --trust-plugin --tag design --scaffold \
 
 `evals/` holds cases that `claude plugin eval` runs twice: once with the
 plugin and once without, so the score says what the plugin adds rather than
-what Claude does anyway. Each run is a real session on your account, so it
+what the model does anyway. Each run is a real session on your account, so it
 costs usage; `--runs 1` and `--max-cost-usd` keep a first try cheap. On Linux,
 shell commands need `bubblewrap` and `socat` for the sandbox they run in.
 Run it as an ordinary user, as on a Mac or a CI runner: run as root, the

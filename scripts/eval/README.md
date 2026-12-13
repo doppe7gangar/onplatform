@@ -1,7 +1,7 @@
 # Measuring whether these skills actually get used
 
 A reference skill can be perfectly written and still be worthless, because
-skills are *pull*-based: Claude decides whether to consult one. This corpus
+skills are *pull*-based: the model decides whether to consult one. This corpus
 is an unusually hard case for that decision, since it competes with what the
 model already believes it knows about Apple's guidelines. Content quality and
 "does it get consulted" are independent questions, and only the second one
@@ -26,7 +26,7 @@ failure mode is silent — you get a number, and the number looks fine.
 description optimizer (`scripts/run_loop.py`) does not install the skill it
 is optimizing. It writes a stub *command* into `.claude/commands/`
 containing only the description text under a generated name like
-`hig-guide-skill-698268f4`, then measures whether Claude invokes that. For a
+`hig-guide-skill-698268f4`, then measures whether the model invokes that. For a
 skill whose value is its instructions, that's a fair proxy. For a 178-page
 reference corpus it is not: the thing being offered contains nothing worth
 opening, and the name doesn't look like the skill. It reported 0–11% recall.
@@ -35,7 +35,7 @@ four-iteration winner was the original description, which is the tell — when
 every candidate scores the same, the instrument isn't discriminating.
 
 **2. Folding timeouts into "didn't trigger".** A harness that returns
-false-y on `TimeoutExpired` cannot distinguish "Claude declined to consult
+false-y on `TimeoutExpired` cannot distinguish "the model declined to consult
 the skill" from "the run didn't finish". This matters because the branch
 that *does* consult the skill does strictly more work, so it is the branch
 that times out — the artifact points the same direction as the hypothesis,

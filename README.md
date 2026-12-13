@@ -36,14 +36,14 @@ rather than carrying a copy.
 
 ## Set up
 
-**In Claude Code, install the plugin.** Type these inside Claude Code:
+**In the CLI, install the plugin.** Type these inside a session:
 
 ```text
 /plugin marketplace add doppe7gangar/onplatform
 /plugin install onplatform@onplatform
 ```
 
-On Claude Code 2.1.275 or later, `/plugin install onplatform --marketplace doppe7gangar/onplatform`
+On CLI version 2.1.275 or later, `/plugin install onplatform --marketplace doppe7gangar/onplatform`
 does both in one step. The plugin brings the five skills, plus
 [commands, review agents and automatic checks](#commands-agents-and-checks), and `/plugin`
 updates it when a new version is out.
@@ -69,7 +69,7 @@ own installer: download that one the same way.
 Use one or the other: with both, every skill loads twice. To move from the
 installer to the plugin, run `bash install.sh --rollback` first.
 
-No Claude Code yet? Run `curl -fsSL https://claude.ai/install.sh | bash` first.
+No CLI yet? Run `curl -fsSL https://claude.ai/install.sh | bash` first.
 
 **Then use it.** You don't call the skills by name. Start `claude` in a
 folder for your project, describe what you want, and the right skill
@@ -90,7 +90,7 @@ own SF Pro.
 with nothing tied to one agent. The install line leaves a copy of
 everything in `~/.onplatform` to take them from.
 
-- **The Claude app** (web, desktop or phone): zip a skill and upload it
+- **The web, desktop or phone app:** zip a skill and upload it
   in the app's skill settings, e.g.
   `cd ~/.onplatform/.claude/skills && zip -r ~/Desktop/ui-kit-for-apple-platforms.zip ui-kit-for-apple-platforms`.
   Each skill is small enough to upload. The app can't run the checks on
@@ -118,7 +118,7 @@ everything in `~/.onplatform` to take them from.
 
 ### Try it in five minutes
 
-Open Claude Code in an empty folder and paste:
+Start `claude` in an empty folder and paste:
 
 > build me a simple expense tracker web page: a list of expenses, a total
 > at the top, and an add button. make it feel like an Apple app.
@@ -179,11 +179,11 @@ kit, starts a live preview and gives you the address, then builds every
 screen and state while the page reloads in your browser. It checks it in a
 real browser, puts it through the largest text, right to left and long
 text, has the design critic review it and fixes what comes back, at most
-twice, then hands it over. In an ordinary session, Claude hands design
-work to it on its own, or ask for it: `@agent-onplatform:designer`.
+twice, then hands it over. In an ordinary session, design work is
+handed to it on its own, or ask for it: `@agent-onplatform:designer`.
 
 Two more agents take the reading-heavy work into their own context, so your
-conversation stays on the design. Claude hands work to them when it fits,
+conversation stays on the design. Work is handed to them when it fits,
 or ask for one by name, e.g. `@agent-onplatform:reviewer look at SettingsView.swift`:
 
 - **`onplatform:reviewer`** reviews code or a design against the HIG, reading
@@ -195,8 +195,8 @@ or ask for one by name, e.g. `@agent-onplatform:reviewer look at SettingsView.sw
 
 Two checks run by themselves:
 
-- **After Claude writes or edits a `.swift` file**, `check_swiftui.py` runs
-  on it and the violations go straight back to Claude to fix.
+- **After a `.swift` file is written or edited**, `check_swiftui.py` runs
+  on it and the violations go straight back to the session to fix.
 - **Before `git commit` or `git push`**, every design in the repository is
   checked, and the command is stopped if SF Pro, SF Symbols or Apple's
   images would go along with it.

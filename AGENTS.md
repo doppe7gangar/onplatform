@@ -6,8 +6,8 @@ for most, maps guidance to the APIs that implement it,
 and checks SwiftUI code. Apple's own wording stays on Apple's site and is
 read from there when it's needed.
 
-`AGENTS.md` is the cross-tool convention, so tools that don't read Claude
-Code's `.claude/skills/` format still get the same routing. The content lives
+`AGENTS.md` is the cross-tool convention, so tools that don't read the
+`.claude/skills/` format still get the same routing. The content lives
 in one place either way — this file points at it rather than duplicating it.
 
 ## When to use it

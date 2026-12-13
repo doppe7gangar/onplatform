@@ -159,4 +159,4 @@ if [ "$CHECKS" = 1 ]; then
 fi
 
 say ""
-say "Start Claude Code in any folder (claude) and describe what you want."
+say "Start claude in any folder and describe what you want."

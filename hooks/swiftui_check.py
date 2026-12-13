@@ -2,7 +2,7 @@
 """After a .swift file is written or edited: what the HIG would flag in it.
 
 Runs hig-guide's check_swiftui.py on the one file and hands the findings
-back to Claude as context: violations and API problems listed, guidance
+back to the session as context: violations and API problems listed, guidance
 counted. Says nothing when the file is clean, isn't Swift, or reports the
 same findings it reported last time. Never blocks: the edit has happened,
 and the findings are for fixing next.

@@ -88,7 +88,7 @@ def main():
                    for s in ("hig-guide", "design-workflow", "ui-kit-for-apple-platforms", "motion-for-apple-platforms",
                              "ui-kit-for-android")))
 
-    # Claude Code cuts a skill's description at 1,536 characters in the list
+    # The CLI cuts a skill's description at 1,536 characters in the list
     # it chooses skills from, so anything past that never reaches the model.
     for d in sorted(os.listdir(os.path.join(ROOT, ".claude", "skills"))):
         fields, _ = frontmatter(os.path.join(ROOT, ".claude", "skills", d, "SKILL.md"))
